@@ -4,8 +4,7 @@
    Digital Archive | Visual Identity 01
 ========================================== */
 
-
-/* 01 — DESIGN TOKENS */
+/* 01 - DESIGN TOKENS */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
 
@@ -23,7 +22,7 @@
 }
 
 
-/* 02 — GLOBAL FOUNDATION */
+/* 02 - GLOBAL FOUNDATION */
 
 * {
     margin: 0;
@@ -33,6 +32,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 25px;
 }
 
 body {
@@ -40,14 +40,25 @@ body {
     color: var(--dark);
     font-family: var(--sans);
     overflow-x: hidden;
+    line-height: 1.6;
 }
 
 a {
     color: inherit;
 }
 
+button {
+    font-family: inherit;
+}
 
-/* 03 — NAVIGATION */
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--wine);
+    outline-offset: 5px;
+}
+
+
+/* 03 - NAVIGATION */
 
 .museum-header {
     min-height: 90px;
@@ -71,6 +82,7 @@ a {
 
 .museum-navigation {
     display: flex;
+    align-items: center;
     gap: 35px;
 }
 
@@ -93,12 +105,13 @@ a {
     transition: width 0.3s ease;
 }
 
-.museum-navigation a:hover::after {
+.museum-navigation a:hover::after,
+.museum-navigation a:focus-visible::after {
     width: 100%;
 }
 
 
-/* 04 — HERO EXHIBITION */
+/* 04 - HERO EXHIBITION */
 
 .hero-exhibition {
     min-height: 680px;
@@ -107,6 +120,7 @@ a {
     display: flex;
     flex-direction: column;
     justify-content: center;
+
     background:
         radial-gradient(
             circle at 83% 42%,
@@ -173,7 +187,7 @@ a {
 }
 
 
-/* 05 — ARCHIVE INTRODUCTION */
+/* 05 - ARCHIVE INTRODUCTION */
 
 .collection-section {
     padding: 115px 10%;
@@ -199,7 +213,7 @@ a {
 }
 
 
-/* 06 — ASYMMETRICAL ARTIFACT GALLERY */
+/* 06 - ARTIFACT GALLERY */
 
 .artifact-gallery {
     display: grid;
@@ -233,39 +247,19 @@ a {
     align-items: flex-start;
     position: relative;
     overflow: hidden;
-    background:
-        linear-gradient(145deg, #c8b8a4, #8d796a);
+    isolation: isolate;
+
+    background: linear-gradient(145deg, #c8b8a4, #8d796a);
 }
 
 .artifact-card:nth-child(2) .artifact-image {
     height: 310px;
-    background:
-        linear-gradient(145deg, #b69b91, #745650);
+    background: linear-gradient(145deg, #b69b91, #745650);
 }
 
 .artifact-card:nth-child(3) .artifact-image {
     height: 350px;
-    background:
-        linear-gradient(145deg, #d0c0a3, #82765d);
-}
-
-.artifact-image::after {
-    content: "ARCHIVE";
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    color: rgba(255,255,255,0.65);
-    font-family: var(--serif);
-    font-size: 12px;
-    letter-spacing: 3px;
-}
-
-
-/* DISPLAY ARTIFACT PHOTOGRAPHS */
-
-.artifact-image {
-    position: relative;
-    overflow: hidden;
+    background: linear-gradient(145deg, #d0c0a3, #82765d);
 }
 
 .artifact-image img {
@@ -273,15 +267,36 @@ a {
     height: 100%;
     object-fit: cover;
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
+    z-index: -1;
+    transition: transform 0.6s ease;
+}
+
+.artifact-card:hover .artifact-image img {
+    transform: scale(1.04);
 }
 
 .artifact-image span {
     position: relative;
     z-index: 2;
+    color: white;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
 }
 
+.artifact-image::after {
+    content: "ARCHIVE";
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    color: rgba(255, 255, 255, 0.85);
+    font-family: var(--serif);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+}
 
 .artifact-card h3 {
     font-family: var(--serif);
@@ -299,7 +314,7 @@ a {
 }
 
 
-/* 07 — MUSEUM PHILOSOPHY */
+/* 07 - MUSEUM PHILOSOPHY */
 
 .about-section {
     padding: 130px 15%;
@@ -320,7 +335,7 @@ a {
 }
 
 
-/* 08 — VISITOR CONTRIBUTION */
+/* 08 - VISITOR CONTRIBUTION */
 
 .contribution-section {
     background: #d9cfc0;
@@ -358,7 +373,7 @@ a {
 }
 
 
-/* 09 — FOOTER */
+/* 09 - FOOTER */
 
 .museum-footer {
     padding: 55px 20px;
@@ -386,7 +401,63 @@ a {
 }
 
 
-/* 10 — ANIMATIONS */
+/* 10 - STORY POPUP */
+
+.story-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(25, 20, 20, 0.75);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.popup-content {
+    background: var(--canvas-light);
+    color: #302727;
+    width: 100%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 45px;
+    position: relative;
+    text-align: center;
+    animation: popupAppear 0.35s ease both;
+}
+
+.popup-content h2 {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 400;
+    margin: 20px 0;
+}
+
+.popup-content p {
+    line-height: 1.8;
+}
+
+.close-popup {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    border: none;
+    background: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: var(--wine);
+    transition: transform 0.3s ease;
+}
+
+.close-popup:hover {
+    transform: rotate(90deg);
+}
+
+
+/* 11 - ANIMATIONS */
 
 @keyframes appear {
     from {
@@ -400,8 +471,20 @@ a {
     }
 }
 
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
 
-/* 11 — RESPONSIVE DESIGN */
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 12 - RESPONSIVE DESIGN */
 
 @media (max-width: 768px) {
 
@@ -469,52 +552,27 @@ a {
     .artifact-card:nth-child(3) .artifact-image {
         height: 270px;
     }
-}
-/* =================================
-   ARTIFACT STORY POPUP
-================================= */
 
-.story-popup {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(25, 20, 20, 0.75);
-    z-index: 1000;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+    .popup-content {
+        padding: 40px 22px;
+    }
+
+    .popup-content h2 {
+        font-size: 27px;
+    }
 }
 
-.popup-content {
-    background: #f5efe3;
-    color: #302727;
-    width: 100%;
-    max-width: 500px;
-    padding: 45px;
-    position: relative;
-    text-align: center;
-}
 
-.popup-content h2 {
-    font-family: var(--serif);
-    font-size: 32px;
-    margin: 20px 0;
-}
+/* 13 - REDUCED MOTION ACCESSIBILITY */
 
-.popup-content p {
-    line-height: 1.8;
-}
+@media (prefers-reduced-motion: reduce) {
 
-.close-popup {
-    position: absolute;
-    top: 12px;
-    right: 18px;
-    border: none;
-    background: none;
-    font-size: 30px;
-    cursor: pointer;
-    color: #702f36;
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

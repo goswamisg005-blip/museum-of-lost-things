@@ -25,21 +25,24 @@ The museum currently features three exhibits:
 - **An Unsent Letter** – For all the words that were written but never reached the person they were meant for.
 - **The Forgotten Key** – An object that represents a place, a memory or a chapter of life that may no longer exist.
 
-Visitors can explore each exhibit, discover its story and even leave a memory of their own.
+Visitors can explore each exhibit, discover its story through interactive popups and leave a memory of their own through the contribution feature.
 
 ## Technologies Used
 
 - **HTML5:** To build the structure and different sections of the museum.
-- **CSS3:** To design the museum's appearance, layout and overall visual theme.
-- **JavaScript:** To make the exhibits interactive and allow visitors to share their memories.
+- **CSS3:** To design the museum's appearance, responsive layout, animations and overall visual theme.
+- **JavaScript:** To make the exhibits interactive, control story popups and handle visitor contributions.
 
 ## Features
 
-- A simple navigation system to explore the museum.
-- A collection of three illustrated exhibits.
-- Individual stories displayed through interactive popups.
-- A visitor contribution feature.
-- A carefully designed layout with a vintage-inspired visual theme.
+- **Simple Navigation:** Navigate between the different sections of the museum.
+- **Three Interactive Exhibits:** Explore photographs, letters and a forgotten key.
+- **Interactive Story Popups:** Click on an artifact to discover its associated story.
+- **Multiple Popup Controls:** Close popups using the close button, clicking outside the popup or pressing the Escape key.
+- **Visitor Contribution:** Share a personal memory through an interactive browser prompt.
+- **Input Validation:** Empty contributions are handled with an appropriate message.
+- **Responsive Layout:** The interface adapts to different screen sizes.
+- **Vintage-Inspired Design:** A carefully selected colour palette, typography and visual styling create the atmosphere of a digital archive.
 
 ## Project Structure
 
@@ -63,9 +66,18 @@ MUSEUM-OF-LOST-THINGS/
 
 ## How to Run
 
-1. Open the project folder in Visual Studio Code.
-2. Open `index.html` in a web browser.
-3. Navigate through the museum and interact with the exhibits.
+1. Clone or download this repository.
+2. Open the project folder in Visual Studio Code.
+3. Open `index.html` in a web browser.
+4. Navigate through the museum and interact with the exhibits.
+
+No additional dependencies or installation steps are required.
+
+## Current Limitations
+
+- Visitor contributions are currently handled through browser prompts and confirmation messages.
+- Submitted memories are not stored permanently.
+- Artifact stories are predefined in JavaScript rather than retrieved from a database.
 
 ## A Little Note Before You Leave
 
